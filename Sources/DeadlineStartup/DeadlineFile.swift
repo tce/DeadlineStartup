@@ -32,11 +32,12 @@ actor DeadlineFile {
         throw DeadlineFileError.missingCloudFile
     }
 
-    /// Loads the file, creating it with empty data when it does not exist yet.
-    func load() throws -> DeadlineSnapshot {
+    /// Loads the file, optionally creating it with empty data when it does not exist.
+    func load(createIfMissing: Bool = true) throws -> DeadlineSnapshot {
         let loaded = try read()
         guard loaded.bytes == nil else { return loaded }
         try requireDownloadedIfCloud()
+        guard createIfMissing else { throw CocoaError(.fileReadNoSuchFile) }
         let bytes = try save(loaded.data, expected: nil)
         return DeadlineSnapshot(data: loaded.data, bytes: bytes)
     }

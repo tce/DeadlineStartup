@@ -1,0 +1,371 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A00000000000000000000028 /* iOS/DeadlineStartupApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000014 /* iOS/DeadlineStartupApp.swift */; };
+		A00000000000000000000029 /* iOS/DeadlineList.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000015 /* iOS/DeadlineList.swift */; };
+		A0000000000000000000002A /* iOS/DeadlineEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016 /* iOS/DeadlineEditor.swift */; };
+		A0000000000000000000002B /* iOS/ConferenceImportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000017 /* iOS/ConferenceImportSheet.swift */; };
+		A0000000000000000000002C /* Sources/DeadlineStartup/Deadline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000018 /* Sources/DeadlineStartup/Deadline.swift */; };
+		A0000000000000000000002D /* Sources/DeadlineStartup/DeadlineFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000019 /* Sources/DeadlineStartup/DeadlineFile.swift */; };
+		A0000000000000000000002E /* Sources/DeadlineStartup/WritingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001A /* Sources/DeadlineStartup/WritingSession.swift */; };
+		A0000000000000000000002F /* Sources/DeadlineStartup/ConferenceImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001B /* Sources/DeadlineStartup/ConferenceImport.swift */; };
+		A0000000000000000000003D /* iOS/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000003C /* iOS/Assets.xcassets */; };
+		A00000000000000000000047 /* iOS/MobileHTMLDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000046 /* iOS/MobileHTMLDocument.swift */; };
+		A00000000000000000000049 /* Sources/DeadlineStartup/BrowserLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000048 /* Sources/DeadlineStartup/BrowserLink.swift */; };
+		B00000000000000000000009 /* CalendarActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000001; };
+		B0000000000000000000000A /* MobileDeadlineCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000002; };
+		B0000000000000000000000B /* DeadlineCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000003; };
+		B0000000000000000000000C /* CalendarActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000001; };
+		B0000000000000000000000D /* DeadlineCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000003; };
+		B0000000000000000000000E /* DeadlineCalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000004; };
+		B0000000000000000000000F /* WritingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001A; };
+		B00000000000000000000010 /* Deadline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000018; };
+		B00000000000000000000011 /* DeadlineCalendarWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = B00000000000000000000005; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B00000000000000000000016 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A00000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B00000000000000000000014;
+			remoteInfo = DeadlineCalendarWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B00000000000000000000012 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (B00000000000000000000011 /* DeadlineCalendarWidget.appex in Embed App Extensions */,);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A00000000000000000000005 /* Deadline Startup.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "Deadline Startup.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000014 /* iOS/DeadlineStartupApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/DeadlineStartupApp.swift; sourceTree = "<group>"; };
+		A00000000000000000000015 /* iOS/DeadlineList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/DeadlineList.swift; sourceTree = "<group>"; };
+		A00000000000000000000016 /* iOS/DeadlineEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/DeadlineEditor.swift; sourceTree = "<group>"; };
+		A00000000000000000000017 /* iOS/ConferenceImportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/ConferenceImportSheet.swift; sourceTree = "<group>"; };
+		A00000000000000000000018 /* Sources/DeadlineStartup/Deadline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/DeadlineStartup/Deadline.swift; sourceTree = "<group>"; };
+		A00000000000000000000019 /* Sources/DeadlineStartup/DeadlineFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/DeadlineStartup/DeadlineFile.swift; sourceTree = "<group>"; };
+		A0000000000000000000001A /* Sources/DeadlineStartup/WritingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/DeadlineStartup/WritingSession.swift; sourceTree = "<group>"; };
+		A0000000000000000000001B /* Sources/DeadlineStartup/ConferenceImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/DeadlineStartup/ConferenceImport.swift; sourceTree = "<group>"; };
+		A0000000000000000000003C /* iOS/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = iOS/Assets.xcassets; sourceTree = "<group>"; };
+		A00000000000000000000046 /* iOS/MobileHTMLDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/MobileHTMLDocument.swift; sourceTree = "<group>"; };
+		A00000000000000000000048 /* Sources/DeadlineStartup/BrowserLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/DeadlineStartup/BrowserLink.swift; sourceTree = "<group>"; };
+		B00000000000000000000001 /* iOS/CalendarActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/CalendarActivity.swift; sourceTree = "<group>"; };
+		B00000000000000000000002 /* iOS/MobileDeadlineCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/MobileDeadlineCalendar.swift; sourceTree = "<group>"; };
+		B00000000000000000000003 /* Sources/DeadlineStartup/DeadlineCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/DeadlineStartup/DeadlineCalendar.swift; sourceTree = "<group>"; };
+		B00000000000000000000004 /* iOS/Widget/DeadlineCalendarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/Widget/DeadlineCalendarWidget.swift; sourceTree = "<group>"; };
+		B00000000000000000000006 /* iOS/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = iOS/Info.plist; sourceTree = "<group>"; };
+		B00000000000000000000007 /* iOS/Widget/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = iOS/Widget/Info.plist; sourceTree = "<group>"; };
+		B00000000000000000000008 /* iOS/DeadlineStartup.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = iOS/DeadlineStartup.entitlements; sourceTree = "<group>"; };
+		B00000000000000000000005 /* DeadlineCalendarWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = DeadlineCalendarWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		A00000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000008 /* iOS/DeadlineStartup.entitlements */,
+				B00000000000000000000007 /* iOS/Widget/Info.plist */,
+				B00000000000000000000006 /* iOS/Info.plist */,
+				B00000000000000000000004 /* iOS/Widget/DeadlineCalendarWidget.swift */,
+				B00000000000000000000003 /* Sources/DeadlineStartup/DeadlineCalendar.swift */,
+				B00000000000000000000002 /* iOS/MobileDeadlineCalendar.swift */,
+				B00000000000000000000001 /* iOS/CalendarActivity.swift */,
+				A00000000000000000000014 /* iOS/DeadlineStartupApp.swift */,
+				A00000000000000000000015 /* iOS/DeadlineList.swift */,
+				A00000000000000000000016 /* iOS/DeadlineEditor.swift */,
+				A00000000000000000000017 /* iOS/ConferenceImportSheet.swift */,
+				A00000000000000000000018 /* Sources/DeadlineStartup/Deadline.swift */,
+				A00000000000000000000019 /* Sources/DeadlineStartup/DeadlineFile.swift */,
+				A0000000000000000000001A /* Sources/DeadlineStartup/WritingSession.swift */,
+				A0000000000000000000001B /* Sources/DeadlineStartup/ConferenceImport.swift */,
+				A0000000000000000000003C /* iOS/Assets.xcassets */,
+				A00000000000000000000046 /* iOS/MobileHTMLDocument.swift */,
+				A00000000000000000000048 /* Sources/DeadlineStartup/BrowserLink.swift */,
+				A00000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000005 /* Deadline Startup.app */,
+				B00000000000000000000005 /* DeadlineCalendarWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A00000000000000000000004 /* Deadline Startup */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000008 /* Build configuration list for PBXNativeTarget "Deadline Startup" */;
+			buildPhases = (
+				A00000000000000000000006 /* Sources */,
+				A0000000000000000000003E /* Resources */,
+				B00000000000000000000012 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B00000000000000000000015 /* DeadlineCalendarWidget */,
+			);
+			name = "Deadline Startup";
+			productName = "Deadline Startup";
+			productReference = A00000000000000000000005 /* Deadline Startup.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B00000000000000000000014 /* DeadlineCalendarWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B00000000000000000000019;
+			buildPhases = (B00000000000000000000013 /* Widget Sources */,);
+			buildRules = ();
+			dependencies = ();
+			name = DeadlineCalendarWidget;
+			productName = DeadlineCalendarWidget;
+			productReference = B00000000000000000000005;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+			};
+			buildConfigurationList = A00000000000000000000007 /* Build configuration list for PBXProject "DeadlineStartup-iOS" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A00000000000000000000002;
+			productRefGroup = A00000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00000000000000000000004 /* Deadline Startup */,
+				B00000000000000000000014 /* DeadlineCalendarWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A0000000000000000000003E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0000000000000000000003D /* iOS/Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A00000000000000000000006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000028 /* iOS/DeadlineStartupApp.swift in Sources */,
+				B0000000000000000000000B /* DeadlineCalendar.swift in Sources */,
+				B0000000000000000000000A /* MobileDeadlineCalendar.swift in Sources */,
+				B00000000000000000000009 /* CalendarActivity.swift in Sources */,
+				A00000000000000000000029 /* iOS/DeadlineList.swift in Sources */,
+				A0000000000000000000002A /* iOS/DeadlineEditor.swift in Sources */,
+				A0000000000000000000002B /* iOS/ConferenceImportSheet.swift in Sources */,
+				A0000000000000000000002C /* Sources/DeadlineStartup/Deadline.swift in Sources */,
+				A0000000000000000000002D /* Sources/DeadlineStartup/DeadlineFile.swift in Sources */,
+				A0000000000000000000002E /* Sources/DeadlineStartup/WritingSession.swift in Sources */,
+				A00000000000000000000047 /* iOS/MobileHTMLDocument.swift in Sources */,
+				A00000000000000000000049 /* Sources/DeadlineStartup/BrowserLink.swift in Sources */,
+				A0000000000000000000002F /* Sources/DeadlineStartup/ConferenceImport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B00000000000000000000013 /* Widget Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0000000000000000000000C /* CalendarActivity.swift in Sources */,
+				B0000000000000000000000D /* DeadlineCalendar.swift in Sources */,
+				B0000000000000000000000E /* DeadlineCalendarWidget.swift in Sources */,
+				B0000000000000000000000F /* WritingSession.swift in Sources */,
+				B00000000000000000000010 /* Deadline.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B00000000000000000000015 /* DeadlineCalendarWidget */ = {
+			isa = PBXTargetDependency;
+			target = B00000000000000000000014;
+			targetProxy = B00000000000000000000016;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A00000000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				DEADLINE_APP_GROUP = "group.$(DEADLINE_BUNDLE_IDENTIFIER)";
+				DEADLINE_BUNDLE_IDENTIFIER = com.deadlinestartup.ios;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A0000000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				DEADLINE_APP_GROUP = "group.$(DEADLINE_BUNDLE_IDENTIFIER)";
+				DEADLINE_BUNDLE_IDENTIFIER = com.deadlinestartup.ios;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		A0000000000000000000000B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = iOS/DeadlineStartup.entitlements;
+				INFOPLIST_FILE = iOS/Info.plist;
+				REGISTER_APP_GROUPS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 46XK9PX5JD;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Deadline Startup";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEADLINE_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OBJC_BRIDGING_HEADER = "iOS/DeadlineStartup-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A0000000000000000000000C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = iOS/DeadlineStartup.entitlements;
+				INFOPLIST_FILE = iOS/Info.plist;
+				REGISTER_APP_GROUPS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 46XK9PX5JD;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Deadline Startup";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEADLINE_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OBJC_BRIDGING_HEADER = "iOS/DeadlineStartup-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B00000000000000000000017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = iOS/DeadlineStartup.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 46XK9PX5JD;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iOS/Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Deadline Calendar";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEADLINE_BUNDLE_IDENTIFIER).widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B00000000000000000000018 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = iOS/DeadlineStartup.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 46XK9PX5JD;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iOS/Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Deadline Calendar";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEADLINE_BUNDLE_IDENTIFIER).widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A00000000000000000000007 /* Build configuration list for PBXProject "DeadlineStartup-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000009 /* Debug */,
+				A0000000000000000000000A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000008 /* Build configuration list for PBXNativeTarget "Deadline Startup" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0000000000000000000000B /* Debug */,
+				A0000000000000000000000C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B00000000000000000000019 /* Widget build configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (B00000000000000000000017, B00000000000000000000018,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000000000000000000001 /* Project object */;
+}

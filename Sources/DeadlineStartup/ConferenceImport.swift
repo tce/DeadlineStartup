@@ -95,8 +95,17 @@ actor ConferenceImporter {
     }
 
     static func parse(html: String, url: URL) throws -> ConferencePage {
+        #if os(iOS)
+        let document = try MobileHTMLDocument(html)
+        typealias HTMLNode = MobileHTMLNode
+        func nodes(_ path: String) -> [HTMLNode] { document.nodes(forXPath: path) }
+        let bodyNode = nodes("//body").first ?? document.root
+        #else
         let document = try XMLDocument(xmlString: html, options: [.documentTidyHTML, .nodeLoadExternalEntitiesNever])
         func nodes(_ path: String) -> [XMLNode] { (try? document.nodes(forXPath: path)) ?? [] }
+        typealias HTMLNode = XMLNode
+        let bodyNode: HTMLNode? = nodes("//body").first ?? document
+        #endif
         let title = clean(nodes("//title").first?.stringValue ?? nodes("//h1").first?.stringValue ?? url.host ?? "Conference")
         var page = ConferencePage(url: url, title: title, lines: [], links: [])
         // Schema.org Event metadata provides precise names, venues, and event dates when available.
@@ -124,20 +133,32 @@ actor ConferenceImporter {
             if let data = script.stringValue?.data(using: .utf8), let json = try? JSONSerialization.jsonObject(with: data) { readJSON(json) }
         }
         for anchor in nodes("//a[@href]") {
-            guard let element = anchor as? XMLElement, let href = element.attribute(forName: "href")?.stringValue,
-                  let link = URL(string: href, relativeTo: url)?.absoluteURL, webURL(link.absoluteString) != nil else { continue }
+            #if os(iOS)
+            let address = anchor.attributeValue("href")
+            #else
+            let address = (anchor as? XMLElement)?.attribute(forName: "href")?.stringValue
+            #endif
+            guard let href = address, let link = URL(string: href, relativeTo: url)?.absoluteURL, webURL(link.absoluteString) != nil else { continue }
             let label = clean(anchor.stringValue ?? "") + " " + link.path
             if !matches("call.{0,12}(papers|submissions)|(^|[/ _-])cfp([/ ._-]|$)|important.{0,8}dates|submission.{0,8}(guidelines|dates)", label).isEmpty,
                link != url, !page.links.contains(link), link.pathExtension.lowercased() != "pdf" { page.links.append(link) }
         }
-        for node in nodes("//script | //style | //nav | //header | //footer | //noscript") { node.detach() }
+        let ignored: Set<String> = ["script", "style", "nav", "header", "footer", "noscript"]
         let blocks: Set<String> = ["p", "div", "section", "article", "tr", "li", "h1", "h2", "h3", "h4", "br", "dt", "dd"]
-        func text(_ node: XMLNode) -> String {
+        func text(_ node: HTMLNode) -> String {
+            if ignored.contains(node.name ?? "") { return "" }
+            #if os(iOS)
+            if node.isText { return node.stringValue ?? "" }
+            let children = node.children
+            #else
             if node.kind == .text { return node.stringValue ?? "" }
-            let body = (node.children ?? []).map(text).joined(separator: (node.name == "tr" ? " | " : " "))
+            let children = node.children ?? []
+            #endif
+            let body = children.filter { !ignored.contains($0.name ?? "") }.map(text)
+                .joined(separator: node.name == "tr" ? " | " : " ")
             return blocks.contains(node.name ?? "") ? "\n\(body)\n" : body
         }
-        page.lines = text(nodes("//body").first ?? document).components(separatedBy: .newlines).map(clean).filter { !$0.isEmpty }
+        page.lines = (bodyNode.map(text) ?? "").components(separatedBy: .newlines).map(clean).filter { !$0.isEmpty }
         if page.lines.isEmpty { throw ConferenceImportError.unreadable }
         func labeled(_ pattern: String) -> String? {
             guard let index = page.lines.firstIndex(where: { !matches(pattern, $0).isEmpty }) else { return nil }
@@ -151,7 +172,7 @@ actor ConferenceImporter {
         if page.topics == nil {
             var inTopics = false
             var topics: [String] = []
-            for heading in nodes("//h1 | //h2 | //h3") {
+            for heading in nodes("//*[self::h1 or self::h2 or self::h3][not(ancestor::nav or ancestor::header or ancestor::footer or ancestor::noscript)]") {
                 let label = clean(heading.stringValue ?? "")
                 if heading.name != "h3" {
                     inTopics = !matches("topic areas|topics of interest|areas of interest", label).isEmpty
@@ -160,7 +181,7 @@ actor ConferenceImporter {
             if !topics.isEmpty { page.topics = topics.joined(separator: ", ") }
         }
         if page.eventName == nil {
-            page.eventName = nodes("//h1").compactMap { $0.stringValue }.map(clean).first(where: { !matches("conference|symposium|workshop", $0).isEmpty })
+            page.eventName = nodes("//h1[not(ancestor::nav or ancestor::header or ancestor::footer or ancestor::noscript)]").compactMap { $0.stringValue }.map(clean).first(where: { !matches("conference|symposium|workshop", $0).isEmpty })
         }
         return page
     }

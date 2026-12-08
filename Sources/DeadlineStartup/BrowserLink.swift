@@ -12,6 +12,15 @@ enum BrowserLink {
         var strings: [String] = []
         if html {
             // Read anchor destinations, never the nested image's src or embedded scripts.
+            #if os(iOS)
+            if let document = try? MobileHTMLDocument(value) {
+                strings = document.nodes(forXPath: "//a[@href]").compactMap { $0.attributeValue("href") }
+                if let baseURL = document.nodes(forXPath: "//base[@href]").first?.attributeValue("href")
+                    .flatMap(ConferenceImporter.webURL) {
+                    strings = strings.compactMap { URL(string: $0, relativeTo: baseURL)?.absoluteURL.absoluteString }
+                }
+            }
+            #else
             if let document = try? XMLDocument(xmlString: value, options: [.documentTidyHTML, .nodeLoadExternalEntitiesNever]),
                let anchors = try? document.nodes(forXPath: "//a[@href]") {
                 strings = anchors.compactMap { ($0 as? XMLElement)?.attribute(forName: "href")?.stringValue }
@@ -20,6 +29,7 @@ enum BrowserLink {
                     strings = strings.compactMap { URL(string: $0, relativeTo: baseURL)?.absoluteURL.absoluteString }
                 }
             }
+            #endif
         } else {
             let pattern = #"\[[^\]]*\]\(\s*(https?://[^\s)]+)\s*\)|<(https?://[^\s>]+)>"#
             if let regex = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) {

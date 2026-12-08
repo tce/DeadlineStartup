@@ -194,7 +194,13 @@ struct DeadlineTests {
         } catch DeadlineFileError.changed { }
         XCTAssertEqual(try Data(contentsOf: url), remoteBytes)
         let absentURL = directory.appendingPathComponent("missing.json")
-        let absent = try await DeadlineFile(url: absentURL, isCloud: true).load()
+        let missingFile = DeadlineFile(url: absentURL, isCloud: true)
+        do {
+            _ = try await missingFile.load(createIfMissing: false)
+            preconditionFailure("Opening an existing shared file must not create an empty one")
+        } catch let error as CocoaError where error.code == .fileReadNoSuchFile { }
+        precondition(!FileManager.default.fileExists(atPath: absentURL.path))
+        let absent = try await missingFile.load()
         XCTAssertEqual(absent.data.deadlines, [])
         precondition(FileManager.default.fileExists(atPath: absentURL.path))
         let pendingURL = directory.appendingPathComponent("pending.json")
